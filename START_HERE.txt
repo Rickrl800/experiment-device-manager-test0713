@@ -1,0 +1,6 @@
+1. 使用 VS Code 的 File > Open Folder 打开本文件夹。
+2. 在 Terminal 中运行 python main.py。
+3. 创建 .venv，但不要把 .venv 上传到 GitHub。
+4. 补充 README.md。
+5. 执行 git init、git add、git commit。
+6. 创建空的 GitHub repository 后再 push。
