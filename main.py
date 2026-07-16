@@ -7,6 +7,7 @@ print("EXPERIMENT DEVICE AND TASK MANAGER - v0.1")
 print("=" * 72)
 
 # All data is kept in memory. Closing the program removes new records.
+
 devices = [
     {
         "id": "OSC-01",
@@ -36,6 +37,23 @@ devices = [
 
 number_of_devices = len(devices)
 last_action = "Program started"
+
+LINE_WIDTH = 72
+def display_device(device, title=None):
+    if title is not None:
+        print("\n" + title)
+        print("=" * LINE_WIDTH)
+
+    print("ID: " + device["id"])
+    print("Name: " + device["name"])
+    print("Category: " + device["category"])
+    print("Location: " + device["location"])
+    print("Status: " + device["status"])
+
+    if len(device["tasks"]) == 0:
+        print("Tasks: None")
+    else:
+        print("Tasks: " + "; ".join(device["tasks"]))
 
 while True:
     print("\n" + "-" * 72)
@@ -82,23 +100,27 @@ while True:
             print("Device added successfully.")
 
     elif choice == "2":
-        if len(devices) == 0:
-            print("No devices found.")
-        else:
-            print("\nALL DEVICES")
-            print("=" * 72)
             for device in devices:
-                print("ID: " + device["id"])
-                print("Name: " + device["name"])
-                print("Category: " + device["category"])
-                print("Location: " + device["location"])
-                print("Status: " + device["status"])
-                if len(device["tasks"]) == 0:
-                    print("Tasks: None")
-                else:
-                    print("Tasks: " + "; ".join(device["tasks"]))
-                print("-" * 72)
-            print("Total devices: " + str(len(devices)))
+                display_device(device)
+                print("-"*LINE_WIDTH)
+
+        # if len(devices) == 0:
+        #     print("No devices found.")
+        # else:
+        #     print("\nALL DEVICES")
+        #     print("=" * 72)
+        #     for device in devices:
+        #         print("ID: " + device["id"])
+        #         print("Name: " + device["name"])
+        #         print("Category: " + device["category"])
+        #         print("Location: " + device["location"])
+        #         print("Status: " + device["status"])
+        #         if len(device["tasks"]) == 0:
+        #             print("Tasks: None")
+        #         else:
+        #             print("Tasks: " + "; ".join(device["tasks"]))
+        #         print("-" * 72)
+        #     print("Total devices: " + str(len(devices)))
             last_action = "Listed all devices"
 
     elif choice == "3":
@@ -108,16 +130,18 @@ while True:
             if device["id"] == target_id:
                 found = True
                 print("\nDEVICE FOUND")
-                print("=" * 72)
-                print("ID: " + device["id"])
-                print("Name: " + device["name"])
-                print("Category: " + device["category"])
-                print("Location: " + device["location"])
-                print("Status: " + device["status"])
-                if len(device["tasks"]) == 0:
-                    print("Tasks: None")
-                else:
-                    print("Tasks: " + "; ".join(device["tasks"]))
+                display_device(device)
+                print("-"*LINE_WIDTH)
+                # print("=" * 72)
+                # print("ID: " + device["id"])
+                # print("Name: " + device["name"])
+                # print("Category: " + device["category"])
+                # print("Location: " + device["location"])
+                # print("Status: " + device["status"])
+                # if len(device["tasks"]) == 0:
+                #     print("Tasks: None")
+                # else:
+                #     print("Tasks: " + "; ".join(device["tasks"]))
         if found == False:
             print("No device matched that ID.")
         last_action = "Searched for " + target_id
